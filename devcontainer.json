@@ -1,0 +1,27 @@
+{
+  "name": "G2Ray",
+  "build": {
+    "dockerfile": "./Dockerfile",
+    "context": "."
+  },
+
+  "hostRequirements": {
+    "cpus": 1
+  },
+
+  "forwardPorts": [443],
+  "portsAttributes": {
+    "443": {
+      "label": "VLESS Proxy",
+      "protocol": "http",
+      "onAutoForward": "silent",
+      "visibility": "public"
+    }
+  },
+
+  "postAttachCommand": "bash /app/startup.sh",
+
+  "remoteEnv": {
+    "VLESS_UUID": "${localEnv:VLESS_UUID}"
+  }
+}
